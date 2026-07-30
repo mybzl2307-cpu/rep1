@@ -1,4 +1,4 @@
-import { SpringConfig } from "remotion";
+import { SpringConfig, spring } from "remotion";
 import { ensureFontsLoaded } from "./fonts";
 
 ensureFontsLoaded();
@@ -28,3 +28,8 @@ export const SNAP_SPRING_CONFIG: SpringConfig = {
   stiffness: 200,
   overshootClamping: false,
 };
+
+// Shorthand for the common "spring from frame 0 (or a delay) of the
+// current sequence" case every entrance animation in this project uses.
+export const enterSpring = (frame: number, fps: number, delay = 0) =>
+  spring({ frame: frame - delay, fps, config: SNAP_SPRING_CONFIG });

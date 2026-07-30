@@ -18,7 +18,12 @@ export const ensureFontsLoaded = (): void => {
   if (started) return;
   started = true;
 
-  const handle = delayRender("Loading self-hosted fonts");
+  // Long timeout: under render concurrency this container's local static
+  // asset server can be slow to respond, and the default ~28s budget was
+  // observed to trip mid-render on longer scenes.
+  const handle = delayRender("Loading self-hosted fonts", {
+    timeoutInMilliseconds: 90000,
+  });
 
   Promise.all(
     FONT_FILES.map(({ family, weight, file }) => {
