@@ -1,0 +1,19 @@
+import React from "react";
+import { Composition } from "remotion";
+import { Scene1Hook, SCENE1_DURATION_IN_FRAMES } from "./compositions/Scene1Hook";
+import { FPS, HEIGHT, WIDTH } from "./theme";
+
+export const RemotionRoot: React.FC = () => {
+  return (
+    <>
+      <Composition
+        id="Scene1-Hook"
+        component={Scene1Hook}
+        durationInFrames={SCENE1_DURATION_IN_FRAMES}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+    </>
+  );
+};
