@@ -1,23 +1,14 @@
 import React from "react";
-import {
-  interpolate,
-  OffthreadVideo,
-  staticFile,
-  useCurrentFrame,
-  useVideoConfig,
-} from "remotion";
-import { COLORS, FONT_BODY, enterSpring } from "../theme";
+import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { COLORS, enterSpring } from "../theme";
 
-// Flat-illustrated tablet bezel the real results footage sits inside --
-// "screen within a screen", reinforcing that this is a real, tangible
-// report rather than an abstract graphic.
+// Flat-illustrated tablet bezel whatever's passed as children sits inside
+// -- "screen within a screen", reinforcing that this is a real, tangible
+// report rather than an abstract graphic floating in space.
 export const DeviceFrame: React.FC<{
-  videoSrc?: string;
-  speakerName: string;
-  quoteText: string;
-  muted?: boolean;
+  children: React.ReactNode;
   width?: number;
-}> = ({ videoSrc, speakerName, quoteText, muted = true, width = 720 }) => {
+}> = ({ children, width = 720 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const entrance = enterSpring(frame, fps);
@@ -47,57 +38,14 @@ export const DeviceFrame: React.FC<{
         style={{
           width: "100%",
           flex: 1,
+          minHeight: 0,
           borderRadius: 10,
           overflow: "hidden",
           position: "relative",
           backgroundColor: "#04101f",
         }}
       >
-        {videoSrc ? (
-          <OffthreadVideo
-            src={staticFile(videoSrc)}
-            muted={muted}
-            style={{ width: "100%", height: "100%", objectFit: "cover" }}
-          />
-        ) : (
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              alignItems: "center",
-              padding: 24,
-              gap: 10,
-              textAlign: "center",
-            }}
-          >
-            <span
-              style={{
-                fontFamily: FONT_BODY,
-                fontWeight: 700,
-                fontSize: 16,
-                color: COLORS.gold,
-                textTransform: "uppercase",
-                letterSpacing: "0.08em",
-              }}
-            >
-              Clip pending — {speakerName}
-            </span>
-            <span
-              style={{
-                fontFamily: FONT_BODY,
-                fontWeight: 400,
-                fontSize: 15,
-                color: COLORS.white,
-                lineHeight: 1.4,
-              }}
-            >
-              {quoteText}
-            </span>
-          </div>
-        )}
+        {children}
       </div>
       {/* home indicator, sells the "tablet" read */}
       <div style={{ width: 60, height: 5, borderRadius: 3, backgroundColor: COLORS.white, opacity: 0.5 }} />
